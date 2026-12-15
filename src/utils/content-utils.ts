@@ -2,12 +2,47 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
+import { siteConfig } from "@/config";
 
-// // Retrieve posts and sort them by publication date
-async function getRawSortedPosts() {
-	const allBlogPosts = await getCollection("posts", ({ data }) => {
+type Post = CollectionEntry<"posts">;
+
+/** The post's language, or the site's when the post doesn't set one. */
+export function getPostLang(post: Post): string {
+	return post.data.lang || siteConfig.lang;
+}
+
+/** Every published post in every language. */
+export async function getPublishedPosts(): Promise<Post[]> {
+	return getCollection("posts", ({ data }) => {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
+}
+
+/**
+ * Whether a post shows up in the lists (home, archive, categories, tags, RSS).
+ * A translation is left out when a version in the site's language exists:
+ * it still gets its own page, linked from that version and through hreflang.
+ */
+function isListed(post: Post, all: Post[]): boolean {
+	if (getPostLang(post) === siteConfig.lang) return true;
+	const key = post.data.translationKey;
+	if (!key) return true;
+	return !all.some(
+		(other) =>
+			other.data.translationKey === key &&
+			getPostLang(other) === siteConfig.lang,
+	);
+}
+
+/** The posts the lists show, one language version per post. */
+async function getListedPosts(): Promise<Post[]> {
+	const all = await getPublishedPosts();
+	return all.filter((post) => isListed(post, all));
+}
+
+// Retrieve the listed posts and sort them by publication date
+async function getRawSortedPosts() {
+	const allBlogPosts = await getListedPosts();
 
 	const sorted = allBlogPosts.sort((a, b) => {
 		const dateA = new Date(a.data.published);
@@ -31,6 +66,48 @@ export async function getSortedPosts() {
 
 	return sorted;
 }
+
+/**
+ * Every published post, translations included, for generating the post pages.
+ * A translation that is not listed gets the previous and next posts of the
+ * version that is, in its own language when that post has a translation.
+ */
+export async function getAllPostsForPages(): Promise<Post[]> {
+	const listed = await getSortedPosts();
+	const all = await getPublishedPosts();
+	const unlisted = all.filter(
+		(post) => !listed.some((other) => other.id === post.id),
+	);
+
+	const sameKey = (a: Post, b: Post) =>
+		!!a.data.translationKey && a.data.translationKey === b.data.translationKey;
+	// The neighbour as `lang` readers should see it: its translation, if any.
+	const inLang = (slug: string, title: string, lang: string) => {
+		const neighbour = all.find((post) => post.id === slug);
+		const translation =
+			neighbour &&
+			all.find(
+				(post) => sameKey(post, neighbour) && getPostLang(post) === lang,
+			);
+		return translation
+			? { slug: translation.id, title: translation.data.title }
+			: { slug, title };
+	};
+
+	for (const post of unlisted) {
+		const sibling = listed.find((other) => sameKey(other, post));
+		if (!sibling) continue;
+		const lang = getPostLang(post);
+		const prev = inLang(sibling.data.prevSlug, sibling.data.prevTitle, lang);
+		const next = inLang(sibling.data.nextSlug, sibling.data.nextTitle, lang);
+		post.data.prevSlug = prev.slug;
+		post.data.prevTitle = prev.title;
+		post.data.nextSlug = next.slug;
+		post.data.nextTitle = next.title;
+	}
+	return [...listed, ...unlisted];
+}
+
 export type PostForList = {
 	slug: string;
 	data: CollectionEntry<"posts">["data"];
@@ -52,9 +129,7 @@ export type Tag = {
 };
 
 export async function getTagList(): Promise<Tag[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = await getListedPosts();
 
 	const countMap: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
@@ -79,9 +154,7 @@ export type Category = {
 };
 
 export async function getCategoryList(): Promise<Category[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = await getListedPosts();
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
 		if (!post.data.category) {
