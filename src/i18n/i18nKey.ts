@@ -32,6 +32,20 @@ enum I18nKey {
 	author = "author",
 	publishedAt = "publishedAt",
 	license = "license",
+
+	allRightsReserved = "allRightsReserved",
+	poweredBy = "poweredBy",
+	lightDarkMode = "lightDarkMode",
+	displaySettings = "displaySettings",
+	menu = "menu",
+	searchPanel = "searchPanel",
+	postCoverImage = "postCoverImage",
+	goToAboutPage = "goToAboutPage",
+	authorProfileImage = "authorProfileImage",
+	resetToDefault = "resetToDefault",
+	backToTop = "backToTop",
+	bannerImage = "bannerImage",
+	visitImageSource = "visitImageSource",
 }
 
 export default I18nKey;
