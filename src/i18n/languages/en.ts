@@ -35,4 +35,18 @@ export const en: Translation = {
 	[Key.author]: "Author",
 	[Key.publishedAt]: "Published at",
 	[Key.license]: "License",
+
+	[Key.allRightsReserved]: "All Rights Reserved",
+	[Key.poweredBy]: "Powered by",
+	[Key.lightDarkMode]: "Light/Dark Mode",
+	[Key.displaySettings]: "Display Settings",
+	[Key.menu]: "Menu",
+	[Key.searchPanel]: "Search Panel",
+	[Key.postCoverImage]: "Cover image of the post",
+	[Key.goToAboutPage]: "Go to the About page",
+	[Key.authorProfileImage]: "Profile image of the author",
+	[Key.resetToDefault]: "Reset to default",
+	[Key.backToTop]: "Back to top",
+	[Key.bannerImage]: "Banner image of the blog",
+	[Key.visitImageSource]: "Visit image source",
 };
