@@ -1,38 +1,38 @@
-# Sobre mí
+# About
 
-Soy **Sebastian Asprino**, Fullstack Software Engineer en Barranquilla, Colombia.
+I'm **Sebastian Asprino**, a Fullstack Software Engineer based in Barranquilla, Colombia.
 
-Construyo software de principio a fin: APIs, bases de datos, interfaces y despliegue. Me muevo con confianza entre TypeScript, Python y Go; entre React y Svelte; entre AWS Lambda y Cloudflare Workers. Me interesa escribir código limpio, sistemas bien pensados y productos que la gente disfrute usar.
+I build software end to end: APIs, databases, interfaces and deployment. I move comfortably between TypeScript, Python and Go; between React and Svelte; between AWS Lambda and Cloudflare Workers. I care about clean code, well-thought-out systems and products people enjoy using.
 
-Hoy trabajo como Fullstack Engineer en [My Little Venture](https://mylittleventure.com/).
+I currently work as a Fullstack Engineer at [My Little Venture](https://mylittleventure.com/).
 
-## Qué hay en este blog
+## What's on this blog
 
-Escribo sobre lo que construyo y lo que aprendo en el camino: decisiones de diseño, herramientas que me gustan (Bun, Elysia, Svelte, Astro) y los proyectos open source que mantengo. Algunas entradas también están en inglés.
+I write about what I build and what I learn along the way: design decisions, tools I like (Bun, Elysia, Svelte, Astro) and the open source projects I maintain. Posts are in English, and most also have a Spanish version, my native language.
 
-## Proyectos open source
+## Open source projects
 
-**MoeLog**: observabilidad que sobrevive al proceso que vigila. Logs, errores y salud de procesos para Bun y Node, con un sidecar fuera de la app que detecta lo que ningún SDK interno puede reportar.
+**MoeLog**: observability that outlives the process it watches. Logs, errors and process health for Bun and Node, with a sidecar outside the app that catches what no in-process SDK can report.
 
 ::github{repo="Moe-Corp/MoeLog.js"}
 
-**JobFilter**: tu búsqueda diaria de empleo en un botón. Busca vacantes en portales de Latinoamérica, saca a las empresas que reciclan la misma oferta y pinta cada vacante según tu perfil.
+**JobFilter**: your daily job search, in one button. It searches Latin American job boards, drops the companies that keep recycling the same opening and colors every posting by how well it fits your profile.
 
 ::github{repo="SebastianAsprino/jobfilter"}
 
-El resto de mis proyectos, incluidos los privados, están en mi [portafolio](https://asprino.dev).
+The rest of my projects, including private ones, are on my [portfolio](https://asprino.dev).
 
-## Contacto
+## Contact
 
-- Correo: [contacto@asprino.dev](mailto:contacto@asprino.dev)
+- Email: [contacto@asprino.dev](mailto:contacto@asprino.dev)
 - GitHub: [SebastianAsprino](https://github.com/SebastianAsprino)
 - LinkedIn: [Sebastian Asprino](https://www.linkedin.com/in/sebastian-alejandro-asprino-ortiz-432075249)
 - X: [@Seb_Asp](https://x.com/Seb_Asp)
 
-Estoy disponible para freelance, contratos y posiciones remotas.
+I'm available for freelance work, contracts and remote positions.
 
-## Sobre el sitio
+## About this site
 
-Este blog está hecho con [Astro](https://astro.build) sobre la plantilla [Fuwari](https://github.com/saicaca/fuwari) de saicaca, adaptada a mi gusto.
+This blog is built with [Astro](https://astro.build) on top of the [Fuwari](https://github.com/saicaca/fuwari) template by saicaca, adapted to my taste.
 
 ::github{repo="saicaca/fuwari"}
