@@ -35,4 +35,18 @@ export const es: Translation = {
 	[Key.author]: "Autor",
 	[Key.publishedAt]: "Publicado el",
 	[Key.license]: "Licencia",
+
+	[Key.allRightsReserved]: "Todos los derechos reservados",
+	[Key.poweredBy]: "Hecho con",
+	[Key.lightDarkMode]: "Modo claro/oscuro",
+	[Key.displaySettings]: "Ajustes de visualización",
+	[Key.menu]: "Menú",
+	[Key.searchPanel]: "Panel de búsqueda",
+	[Key.postCoverImage]: "Imagen de portada de la entrada",
+	[Key.goToAboutPage]: "Ir a la página Sobre mí",
+	[Key.authorProfileImage]: "Foto de perfil del autor",
+	[Key.resetToDefault]: "Restablecer",
+	[Key.backToTop]: "Volver arriba",
+	[Key.bannerImage]: "Imagen de portada del blog",
+	[Key.visitImageSource]: "Ver la fuente de la imagen",
 };
