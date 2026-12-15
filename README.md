@@ -5,7 +5,7 @@
 
 Blog personal estático publicado en **[blog.asprino.dev](https://blog.asprino.dev/)**, construido con
 [Astro](https://astro.build) a partir de la plantilla [Fuwari](https://github.com/saicaca/fuwari)
-(licencia MIT) y adaptado a mis necesidades: idioma español, entradas bilingües, perfil propio y analítica
+(licencia MIT) y adaptado a mis necesidades: inglés como idioma principal, entradas bilingües en inglés y español, perfil propio y analítica
 auto-hospedada.
 
 ## Características
@@ -19,8 +19,8 @@ auto-hospedada.
 - Tabla de contenidos, archivo por etiquetas y categorías, tiempo de lectura y paginación.
 - Feed RSS (contenido sanitizado con `sanitize-html`), sitemap y `robots.txt` generados automáticamente.
 - Datos estructurados JSON-LD y metadatos Open Graph / Twitter en cada entrada.
-- Interfaz en español (con traducción al inglés) y entradas bilingües: las versiones de una misma
-  entrada se enlazan con `hreflang` y en los listados aparece solo la del idioma del sitio.
+- Interfaz en inglés (con traducción al español) y entradas bilingües: las versiones de una misma
+  entrada se enlazan con `hreflang` y en los listados aparece solo la del idioma del sitio (inglés).
 - Analítica auto-hospedada con Umami y Rybbit.
 
 ## Stack
@@ -99,7 +99,7 @@ image: ./portada.jpg     # opcional
 tags: [Astro, Web]
 category: Desarrollo
 draft: false             # true la excluye del build de producción
-lang: es                 # idioma de la entrada; vacío = el del sitio
+lang: en                 # idioma de la entrada; vacío = el del sitio
 translationKey: mi-post  # opcional: igual en todas las versiones de una entrada
 ---
 ```
